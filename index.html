@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Borgo Carrosserie — Carrosserie, peinture et pare-brise à Borgo (Haute-Corse)</title>
 <meta name="description" content="Carrosserie, peinture automobile et pare-brise à Borgo. Véhicule de courtoisie, prise en charge et retour à domicile dans un rayon de 30 km. 04 95 33 48 28.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{color-scheme:light;
   --bleu:#0F199C; --bleu-fonce:#080D50; --bleu-clair:#8BC2FE; --bleu-texte:#2F6FD6;
   --gris:#F5F5F5; --texte:#3F3F3F; --texte-2:#5A5A5A; --noir:#202020; --bleu-pale:#DCE6FF;
 }
@@ -163,6 +164,7 @@ details[open] .chev{transform:rotate(180deg)}
 .statut-ouvert{color:#0B7A33}.statut-ferme{color:#B3261E}
 .barre{display:none}
 section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
+@media (max-width:720px){#contact,#infos{scroll-margin-top:36px}}
 .services .h2{font-size:38px;max-width:640px}
 @media (max-width:720px){.services .h2{font-size:26px}}
 @media (min-width:721px){form{position:sticky;top:100px}}
@@ -242,7 +244,7 @@ section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
   .info h3{font-size:14px;margin:0}
 
   /* Barre d'actions fixe */
-  .barre{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
   .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
   .barre a{transition:background .2s,color .2s}
   .barre a.actif{background:var(--bleu);color:#fff}
@@ -260,7 +262,6 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 .service-titres{display:flex;flex-direction:column;min-width:0;flex:1}
 .service-sous{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bleu-clair)}
 .service-tete h3{font-size:28px;font-weight:900;line-height:1.1;margin-top:2px}
-.service-nb{display:none;font-size:13px;color:var(--bleu-pale);white-space:nowrap}
 .service-tete .chev{color:#fff}
 .service-corps{padding:22px 26px 26px}
 .presta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -295,7 +296,6 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
   .service-ico svg{width:24px;height:24px}
   .service-sous{font-size:11px;letter-spacing:.04em}
   .service-tete h3{font-size:21px}
-  .service-nb{display:block}
   .service-tete .chev{display:block}
   .service-corps{padding:8px 18px 18px}
   .presta li{font-size:15.5px;padding:9px 0}
@@ -344,6 +344,11 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 .cle-horaires .horaires th{width:96px}
 .statut-detail{margin:10px 0 0;font-size:14px;color:var(--texte-2)}
 .statut-detail:empty{display:none}
+.cle-tel{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-family:Lato,sans-serif;font-weight:700;font-size:18px;color:var(--bleu)}
+.cle-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cle-actions .cle-btn{margin-top:0}
+.cle-btn-ligne{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}
+@media (max-width:720px){.cle-actions .cle-btn{flex:1 1 0;width:auto}}
 .carte{border-radius:10px;overflow:hidden;background:#E3E6EC;min-height:420px;box-shadow:0 4px 18px rgba(15,25,156,.06)}
 .carte iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
 .infos-plus{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -445,7 +450,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
           <summary class="service-tete">
             <span class="service-ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
             <span class="service-titres"><span class="service-sous">Atelier carrosserie</span><h3>Carrosserie</h3></span>
-            <span class="service-nb">7 prestations</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
           <div class="service-corps">
             <ul class="presta"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carrosserie toutes marques de voitures</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Réparation de carrosserie</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Remplacement de pièces de carrosserie</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carrosserie sur-mesure</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Passage au marbre laser</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ponçage</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Amélioration de carrosserie</span></li></ul>
@@ -456,7 +461,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
           <summary class="service-tete">
             <span class="service-ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v5H3zM15 6h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-6v3"/><rect x="10" y="15" width="4" height="7" rx="1"/></svg></span>
             <span class="service-titres"><span class="service-sous">Atelier peinture</span><h3>Peinture</h3></span>
-            <span class="service-nb">7 prestations</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
           <div class="service-corps">
             <ul class="presta"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Peinture toutes marques de voitures</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Toutes les teintes constructeurs</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Préparation de teintes assistée par ordinateur</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Travaux de peinture automobile</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mise en peinture des plastiques</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Raccords de peinture</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Réparation de plastique</span></li></ul>
@@ -466,9 +471,9 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
         <div class="col-3">
         <details class="service" id="pare-brise" open>
           <summary class="service-tete">
-            <span class="service-ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-7 5-10 9-10s7 3 9 10z"/><path d="M8 13l3-3"/></svg></span>
+            <span class="service-ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 7.1A2 2 0 0 1 7.1 5.5h9.8a2 2 0 0 1 1.9 1.6L21 18.5H3z"/><path d="M12 18.5L8 10.5"/><path d="M7.5 15.5a5 5 0 0 1 9 0"/></svg></span>
             <span class="service-titres"><span class="service-sous">Vitrage automobile</span><h3>Pare-brise</h3></span>
-            <span class="service-nb">3 prestations</span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
           <div class="service-corps">
             <ul class="presta"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pose de pare-brise</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Réparation de pare-brise</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Remplacement de pare-brise</span></li></ul>
@@ -555,7 +560,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
         <h2>Partenaire des assurances</h2>
         <p>Nous travaillons en partenariat avec les assurances. Parlez-nous de votre sinistre, on vous guide.</p>
       </div>
-      <a href="#devis" class="btn btn-bleu">Déclarer mon sinistre
+      <a href="#contact" class="btn btn-bleu">Déclarer mon sinistre
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -615,15 +620,14 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
             </table>
             <p class="statut-detail" id="statut-detail"></p>
           </div>
-          <div class="cle">
-            <div class="cle-tete"><span class="cle-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Téléphone</h3></div>
-            <a class="cle-gros" href="tel:+33495334828">04 95 33 48 28</a>
-            <a class="cle-btn" href="tel:+33495334828"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Appeler</a>
-          </div>
           <div class="cle" id="adresse">
-            <div class="cle-tete"><span class="cle-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Adresse</h3></div>
+            <div class="cle-tete"><span class="cle-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Adresse et téléphone</h3></div>
             <p class="cle-gros">730 rue Valrose<br>20290 Borgo – France</p>
-            <a class="cle-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=730+Avenue+de+Valrose+20290+Borgo" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg> Itinéraire</a>
+            <a class="cle-tel" href="tel:+33495334828"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> 04 95 33 48 28</a>
+            <div class="cle-actions">
+              <a class="cle-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=730+Avenue+de+Valrose+20290+Borgo" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg> Itinéraire</a>
+              <a class="cle-btn cle-btn-ligne" href="tel:+33495334828"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Appeler</a>
+            </div>
           </div>
         </div>
         <div class="carte" id="carte">
@@ -669,17 +673,13 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
     Appeler
   </a>
-  <a href="#devis" class="barre-devis">
+  <a href="#contact">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
     Devis
   </a>
   <a href="#infos">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    Horaires
-  </a>
-  <a href="#adresse">
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-    Adresse
+    Infos
   </a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=730+Avenue+de+Valrose+20290+Borgo" target="_blank" rel="noopener">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>
@@ -775,7 +775,7 @@ window.addEventListener('hashchange', ouvreCible); ouvreCible();
   });
   if ('IntersectionObserver' in window) {
     var ids = ['devis', 'adresse', 'carte', 'infos'], visibles = {};
-    var bouton = { devis: '#devis', adresse: '#adresse', carte: '#adresse', infos: '#infos' }, cibles = {};
+    var bouton = { devis: '#contact', adresse: '#infos', carte: '#infos', infos: '#infos' }, cibles = {};
     ids.forEach(function (id) { cibles[id] = document.querySelector('.barre a[href="' + bouton[id] + '"]'); });
     var obs = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
