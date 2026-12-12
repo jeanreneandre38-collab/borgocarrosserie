@@ -99,10 +99,6 @@ nav.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:600}
 .assur h2{font-size:38px;line-height:1.1;font-weight:900;color:var(--bleu)}
 .assur p{margin:14px 0 0;font-size:18px;line-height:1.55;max-width:640px}
 .btn-bleu{background:var(--bleu);color:#fff}
-.avis-google{display:inline-flex;align-items:center;gap:14px;flex:none;transition:transform .15s}
-.avis-google:hover{opacity:1;transform:scale(1.04)}
-.avis-google img{display:block;height:110px;width:auto}
-.avis-google img.logo-g{height:64px}
 @media (max-width:720px){.avis-google{max-width:100%;gap:10px}.avis-google img{height:auto;min-width:0;max-width:calc(100% - 66px)}.avis-google img.logo-g{width:56px;height:56px;max-width:none;flex:none}}
 
 /* Contact */
@@ -314,41 +310,9 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 }
 
 /* Avis clients */
-.avis-section{background:var(--gris)}
-.note-globale{display:flex;align-items:center;gap:16px;background:#fff;border-radius:10px;padding:16px 22px;box-shadow:0 4px 18px rgba(15,25,156,.08)}
-.ng-logo{width:56px;height:56px}
-.ng-txt{display:flex;flex-direction:column;gap:2px}
-.ng-note{display:flex;align-items:center;gap:10px;font-family:Lato,sans-serif;font-weight:900;font-size:34px;color:var(--noir);line-height:1}
-.ng-nb{font-size:15px;color:var(--texte-2)}
-.ng-nb u{color:var(--bleu);font-weight:700}
-.etoiles{display:inline-flex;gap:2px;color:#F5B400}
-.etoiles svg{width:20px;height:20px}
-.ng-note .etoiles svg{width:22px;height:22px}
-.avis-liste{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.avis{margin:0;background:#fff;border-radius:10px;padding:24px;box-shadow:0 4px 18px rgba(15,25,156,.07);display:flex;flex-direction:column;gap:16px;position:relative}
-.avis::before{content:"\201C";position:absolute;right:20px;top:6px;font-family:Georgia,serif;font-size:90px;line-height:1;color:#EAF2FF}
-.avis-haut{display:flex;align-items:center;justify-content:space-between;position:relative}
-.avis-g{width:28px;height:28px}
-.avis blockquote{margin:0;font-size:16.5px;line-height:1.6;color:var(--noir);flex:1;position:relative}
-.avis figcaption{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #EEF0F5}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Lato,sans-serif;font-weight:900;font-size:18px;flex:none}
-.avis figcaption strong{display:block;color:var(--noir);font-size:16px}
-.avis figcaption small{color:var(--texte-2);font-size:14px}
-.avis-bas{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 .widget-avis{margin-top:40px}
-.widget-avis:empty,.widget-avis:not(:has(*)){display:none}
-.avec-widget .avis-liste,.avec-widget .glisser-avis{display:none}
 .btn-ligne-bleu{border:2px solid var(--bleu);color:var(--bleu);background:transparent}
-@media (max-width:900px){.avis-liste{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
-  .note-globale{width:100%;padding:14px 16px}
-  .ng-logo{width:46px;height:46px}
-  .ng-note{font-size:28px}
-  .avis-liste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -24px 0;padding:4px 24px 12px;scrollbar-width:none}
-  .avis-liste::-webkit-scrollbar{display:none}
-  .avis{flex:0 0 84%;scroll-snap-align:center;padding:20px}
-  .avis-bas{flex-direction:column}
-  .avis-bas .btn{justify-content:center}
 }
 
 /* ===== Contact / devis ===== */
@@ -576,54 +540,11 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 
   <section id="avis" class="section avis-section">
     <div class="wrap">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">Avis clients</div>
-          <h2 class="h2">Ce que nos clients disent de nous</h2>
-        </div>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo+Carrosserie+730+avenue+de+Valrose+20290+Borgo" class="note-globale" target="_blank" rel="noopener" title="Voir tous les avis sur Google">
-          <img src="images/logogoogle.png" alt="" class="ng-logo">
-          <span class="ng-txt">
-            <span class="ng-note">4,8 <span class="etoiles" data-note="5" aria-hidden="true"></span></span>
-            <span class="ng-nb">123 avis Google · <u>Voir tous les avis</u></span>
-          </span>
-        </a>
-      </div>
-
-      <!-- ===== WIDGET TRUSTINDEX =====
-           Coller ici, entre les deux balises <div>, le code donné par Trustindex
-           (une ligne du type <script defer async src="https://cdn.trustindex.io/loader.js?…"></script>).
-           Dès qu'un code est collé, les 3 cartes manuelles ci-dessous sont masquées automatiquement. -->
+      <div class="eyebrow">Avis clients</div>
+      <h2 class="h2">Ce que nos clients disent de nous</h2>
+      <!-- Widget Trustindex : affiche les avis Google à jour -->
       <div class="widget-avis">
         <script defer async src='https://cdn.trustindex.io/loader.js?1b3004487c926800d9864724b38'></script>
-      </div>
-      <!-- ===== FIN WIDGET ===== -->
-
-      <div class="avis-liste">
-          <!-- AVIS 1 : copier un avis réel depuis la fiche Google (texte, prénom, date, nombre d'étoiles dans data-note) -->
-          <figure class="avis" data-note="5">
-            <div class="avis-haut"><div class="etoiles" aria-hidden="true"></div><img src="images/logogoogle.png" alt="" class="avis-g"></div>
-            <blockquote>[TEXTE DE L'AVIS, copié tel quel depuis Google]</blockquote>
-            <figcaption><span class="avatar">A</span><span><strong>[Prénom N.]</strong><small>[il y a … mois]</small></span></figcaption>
-          </figure>
-          <!-- AVIS 2 : copier un avis réel depuis la fiche Google (texte, prénom, date, nombre d'étoiles dans data-note) -->
-          <figure class="avis" data-note="5">
-            <div class="avis-haut"><div class="etoiles" aria-hidden="true"></div><img src="images/logogoogle.png" alt="" class="avis-g"></div>
-            <blockquote>[TEXTE DE L'AVIS, copié tel quel depuis Google]</blockquote>
-            <figcaption><span class="avatar">B</span><span><strong>[Prénom N.]</strong><small>[il y a … mois]</small></span></figcaption>
-          </figure>
-          <!-- AVIS 3 : copier un avis réel depuis la fiche Google (texte, prénom, date, nombre d'étoiles dans data-note) -->
-          <figure class="avis" data-note="5">
-            <div class="avis-haut"><div class="etoiles" aria-hidden="true"></div><img src="images/logogoogle.png" alt="" class="avis-g"></div>
-            <blockquote>[TEXTE DE L'AVIS, copié tel quel depuis Google]</blockquote>
-            <figcaption><span class="avatar">C</span><span><strong>[Prénom N.]</strong><small>[il y a … mois]</small></span></figcaption>
-          </figure>
-      </div>
-      <div class="glisser glisser-avis">Faites glisser pour lire les autres avis →</div>
-
-      <div class="avis-bas">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo+Carrosserie+730+avenue+de+Valrose+20290+Borgo" class="btn btn-bleu" target="_blank" rel="noopener">Lire tous les avis sur Google</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Borgo+Carrosserie+730+avenue+de+Valrose+20290+Borgo" class="btn btn-ligne-bleu" target="_blank" rel="noopener">Laisser un avis</a>
       </div>
     </div>
   </section>
@@ -836,39 +757,6 @@ window.addEventListener('hashchange', ouvreCible); ouvreCible();
   if (semaine && m < 450) det.textContent = 'Fermé maintenant · ouvre à 7:30';
   else if (semaine && m >= 720 && m < 840) det.textContent = 'Fermé maintenant · réouvre à 14:00';
   else det.textContent = 'Fermé maintenant · ouvre ' + ((j === 5 || j === 6) ? 'lundi' : 'demain') + ' à 7:30';
-})();
-// Si un code Trustindex est collé dans .widget-avis, on masque les cartes manuelles
-document.querySelectorAll('.widget-avis').forEach(function (w) {
-  if (w.querySelector('script, iframe, div')) w.closest('section').classList.add('avec-widget');
-});
-// Étoiles : affiche data-note étoiles pleines sur 5
-document.querySelectorAll('[data-note]').forEach(function (el) {
-  var n = Math.round(parseFloat(el.getAttribute('data-note')) || 0), cible = el.classList.contains('etoiles') ? el : el.querySelector('.etoiles'), h = '';
-  for (var i = 1; i <= 5; i++) h += '<svg viewBox="0 0 24 24" fill="' + (i <= n ? 'currentColor' : '#DADCE0') + '"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
-  if (cible) cible.innerHTML = h;
-});
-// Barre mobile : le bouton touché passe en bleu ; Devis / Horaires suivent aussi le défilement
-(function () {
-  var liens = document.querySelectorAll('.barre a');
-  function active(a) { liens.forEach(function (l) { l.classList.toggle('actif', l === a); }); }
-  liens.forEach(function (a) {
-    a.addEventListener('click', function () {
-      active(a);
-      // Appeler / Itinéraire ouvrent une autre appli : le bleu s'efface après un instant
-      if (!a.getAttribute('href').startsWith('#')) setTimeout(function () { a.classList.remove('actif'); }, 1500);
-    });
-  });
-  if ('IntersectionObserver' in window) {
-    var cibles = { devis: document.querySelector('.barre a[href="#devis"]'), infos: document.querySelector('.barre a[href="#infos"]') };
-    var visibles = {};
-    var obs = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
-      if (visibles.devis) active(cibles.devis);
-      else if (visibles.infos) active(cibles.infos);
-      else liens.forEach(function (l) { if (l.getAttribute('href').startsWith('#')) l.classList.remove('actif'); });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    ['devis', 'infos'].forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
-  }
 })();
 // Tant que le formulaire n'est pas branché, il n'envoie rien
 var form = document.getElementById('devis');
