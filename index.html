@@ -162,7 +162,7 @@ details.info .info-corps{margin-top:8px}
 details[open] .chev{transform:rotate(180deg)}
 .statut-ouvert{color:#0B7A33}.statut-ferme{color:#B3261E}
 .barre{display:none}
-section,#devis,#infos,details.service{scroll-margin-top:90px}
+section,#devis,#infos,#carte,details.service{scroll-margin-top:90px}
 .services .h2{font-size:38px;max-width:640px}
 @media (max-width:720px){.services .h2{font-size:26px}}
 @media (min-width:721px){form{position:sticky;top:100px}}
@@ -242,8 +242,8 @@ section,#devis,#infos,details.service{scroll-margin-top:90px}
   .info h3{font-size:14px;margin:0}
 
   /* Barre d'actions fixe */
-  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
-  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
+  .barre{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
+  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:11px;letter-spacing:-.01em;font-weight:700;color:var(--bleu)}
   .barre a{transition:background .2s,color .2s}
   .barre a.actif{background:var(--bleu);color:#fff}
   footer .wrap{padding-bottom:24px}
@@ -626,7 +626,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
             <a class="cle-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=730+Avenue+de+Valrose+20290+Borgo" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg> Itinéraire</a>
           </div>
         </div>
-        <div class="carte">
+        <div class="carte" id="carte">
           <iframe title="Plan d'accès Borgo Carrosserie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=730+Avenue+de+Valrose,+20290+Borgo&amp;output=embed"></iframe>
         </div>
@@ -676,6 +676,14 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
   <a href="#infos">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     Horaires
+  </a>
+  <a href="#carte">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Adresse
+  </a>
+  <a href="#avis">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+    Avis
   </a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=730+Avenue+de+Valrose+20290+Borgo" target="_blank" rel="noopener">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>
@@ -757,6 +765,28 @@ window.addEventListener('hashchange', ouvreCible); ouvreCible();
   if (semaine && m < 450) det.textContent = 'Fermé maintenant · ouvre à 7:30';
   else if (semaine && m >= 720 && m < 840) det.textContent = 'Fermé maintenant · réouvre à 14:00';
   else det.textContent = 'Fermé maintenant · ouvre ' + ((j === 5 || j === 6) ? 'lundi' : 'demain') + ' à 7:30';
+})();
+// Barre mobile : le bouton touché passe en bleu ; Devis / Avis / Adresse / Horaires suivent aussi le défilement
+(function () {
+  var liens = document.querySelectorAll('.barre a');
+  function active(a) { liens.forEach(function (l) { l.classList.toggle('actif', l === a); }); }
+  liens.forEach(function (a) {
+    a.addEventListener('click', function () {
+      active(a);
+      // Appeler / Itinéraire ouvrent une autre appli : le bleu s'efface après un instant
+      if (a.getAttribute('href').charAt(0) !== '#') setTimeout(function () { a.classList.remove('actif'); }, 1500);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var ids = ['devis', 'avis', 'carte', 'infos'], cibles = {}, visibles = {};
+    ids.forEach(function (id) { cibles[id] = document.querySelector('.barre a[href="#' + id + '"]'); });
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+      for (var i = 0; i < ids.length; i++) { if (visibles[ids[i]]) { active(cibles[ids[i]]); return; } }
+      liens.forEach(function (l) { if (l.getAttribute('href').charAt(0) === '#') l.classList.remove('actif'); });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  }
 })();
 // Tant que le formulaire n'est pas branché, il n'envoie rien
 var form = document.getElementById('devis');
