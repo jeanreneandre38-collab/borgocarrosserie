@@ -41,6 +41,8 @@ header{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top
 .logo-name{font-family:Lato,sans-serif;font-weight:900;font-size:22px;color:var(--bleu);line-height:1}
 .logo-sub{font-size:12px;letter-spacing:.12em;color:var(--texte-2);margin-top:4px;text-transform:uppercase;line-height:1}
 nav.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:600}
+@media (max-width:1240px){nav.menu{gap:18px}}
+@media (max-width:1100px) and (min-width:721px){nav.menu{gap:12px;font-size:15px}.logo-sub{display:none}}
 .tel{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;background:var(--bleu);color:#fff;border-radius:4px;font-family:Lato,sans-serif;font-weight:700;font-size:15px}
 
 /* Hero */
@@ -418,6 +420,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
       <a href="#pare-brise">Pare-brise</a>
       <a href="#realisations">Réalisations</a>
       <a href="#avis">Avis</a>
+      <a href="#infos">Infos</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="tel:+33495334828" class="tel" aria-label="Appeler le 04 95 33 48 28">
