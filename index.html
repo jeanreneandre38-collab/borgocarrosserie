@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.85}
 h1,h2,h3{font-family:Lato,sans-serif;margin:0}
 img{max-width:100%}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.section{padding:64px 0}
+.section{padding:44px 0}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bleu-texte)}
 .h2{margin-top:10px;font-size:48px;line-height:1.1;font-weight:900;color:var(--bleu)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:4px;font-family:Lato,sans-serif;font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border:0;cursor:pointer}
@@ -203,7 +203,7 @@ section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
   .stat span{font-size:13px}
 
   /* Sections plus serrées */
-  .section{padding:36px 0}
+  .section{padding:26px 0}
   .h2{font-size:30px}
   .intro p{font-size:16px}
   .cards{margin-top:28px;gap:12px}
@@ -312,8 +312,12 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 }
 
 /* Avis clients */
-.widget-avis{margin-top:24px}
-.widget-insta{margin-top:24px;min-height:120px}
+.widget-avis{margin-top:14px}
+.widget-insta{margin-top:12px;min-height:120px}
+/* Fil Instagram et avis Google collés : on retire le vide entre les deux */
+#realisations{padding-bottom:8px}
+#avis{padding-top:16px}
+.widget-insta .ti-widget,.widget-avis .ti-widget,.widget-insta .ti-widget-container,.widget-avis .ti-widget-container{margin-top:0!important;margin-bottom:0!important}
 .btn-ligne-bleu{border:2px solid var(--bleu);color:var(--bleu);background:transparent}
 @media (max-width:720px){
 }
