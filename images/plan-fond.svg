@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="420" fill="#EEF0F3"/>
+  <path d="M-20 300 Q120 260 200 300 T420 280 T640 320 L640 440 L-20 440Z" fill="#D7EBD0"/>
+  <path d="M380 -10 Q360 120 420 200 T470 440" fill="none" stroke="#B9D7F5" stroke-width="22"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M-20 190 L640 150" stroke-width="20"/>
+    <path d="M150 -10 L190 440" stroke-width="14"/>
+    <path d="M300 -10 Q280 200 320 440" stroke-width="12"/>
+    <path d="M-20 80 Q200 110 640 60" stroke-width="9"/>
+    <path d="M-20 360 L640 330" stroke-width="9"/>
+    <path d="M470 -10 L520 440" stroke-width="8"/>
+    <path d="M60 -10 L80 440" stroke-width="6"/>
+    <path d="M190 250 L300 240 L360 260" stroke-width="6"/>
+  </g>
+  <path d="M-20 190 L640 150" fill="none" stroke="#F7D98C" stroke-width="8"/>
+  <g fill="#E1E4EA">
+    <rect x="200" y="110" width="80" height="50" rx="3"/><rect x="330" y="200" width="60" height="40" rx="3"/>
+    <rect x="90" y="210" width="50" height="60" rx="3"/><rect x="500" y="200" width="70" height="50" rx="3"/>
+    <rect x="200" y="10" width="70" height="50" rx="3"/><rect x="520" y="80" width="60" height="40" rx="3"/>
+  </g>
+</svg>
