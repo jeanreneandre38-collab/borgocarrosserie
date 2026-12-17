@@ -358,6 +358,10 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 @media (max-width:720px){.cle-actions .cle-btn{flex:1 1 0;width:auto}}
 .carte{border-radius:10px;overflow:hidden;background:#E3E6EC;min-height:420px;box-shadow:0 4px 18px rgba(15,25,156,.06)}
 .carte iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
+.carte-off{height:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--bleu)}
+.carte-off p{margin:0;max-width:340px;font-size:14px;color:var(--texte-2)}
+.carte-off p a{color:var(--bleu-texte);text-decoration:underline}
+.carte-btn{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--bleu);color:#fff;font-family:Lato,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
 .infos-plus{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .infos-plus details.info{background:#fff;box-shadow:0 4px 18px rgba(15,25,156,.06)}
 @media (max-width:1000px){.infos-plus{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -381,7 +385,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
   .cle{padding:16px 18px}
   .cle-gros{font-size:20px}
   .cle .cle-btn{width:100%;justify-content:center}
-  .carte,.carte iframe{min-height:260px}
+  .carte,.carte iframe,.carte-off{min-height:260px}
   .infos-plus{grid-template-columns:1fr;gap:10px;margin-top:12px}
 }
 </style>
@@ -614,8 +618,12 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
           </div>
         </div>
         <div class="carte" id="carte">
-          <iframe title="Plan d'accès Borgo Carrosserie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=730+Avenue+de+Valrose,+20290+Borgo&amp;output=embed"></iframe>
+          <!-- Le plan Google ne se charge qu'au clic : pas de cookie Google sans accord du visiteur -->
+          <div class="carte-off">
+            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <button type="button" class="carte-btn">Afficher le plan</button>
+            <p>Le plan est fourni par Google Maps, qui peut déposer des cookies. <a href="cookies.html">En savoir plus</a></p>
+          </div>
         </div>
       </div>
 
@@ -682,6 +690,14 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 </footer>
 
 <script>
+// Plan Google : chargé seulement quand le visiteur le demande
+document.querySelector('.carte-btn').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.title = "Plan d'accès Borgo Carrosserie";
+  f.referrerPolicy = 'no-referrer-when-downgrade';
+  f.src = 'https://www.google.com/maps?q=730+Avenue+de+Valrose,+20290+Borgo&output=embed';
+  var c = document.getElementById('carte'); c.innerHTML = ''; c.appendChild(f);
+});
 // Photos : chaque zone charge l'image indiquée dans data-src si le fichier existe dans le dossier images/
 document.querySelectorAll('.slot[data-src]').forEach(function (el) {
   var img = new Image();

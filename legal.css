@@ -1,0 +1,69 @@
+/* Pages légales — Borgo Carrosserie (même charte que la page d'accueil) */
+:root{color-scheme:light;
+  --bleu:#0F199C; --bleu-texte:#2F6FD6; --bleu-pale:#DCE6FF;
+  --gris:#F5F5F5; --texte:#3F3F3F; --texte-2:#5A5A5A; --noir:#202020;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;color:var(--texte);background:#fff;line-height:1.6;font-size:17px}
+a{color:var(--bleu-texte)}
+h1,h2,h3{font-family:Lato,sans-serif;margin:0;color:var(--bleu)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 12px rgba(15,25,156,.08)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;max-width:1200px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-b{width:44px;height:44px;border-radius:4px;background:var(--bleu);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Lato,sans-serif;font-weight:900;font-size:24px}
+.logo-name{font-family:Lato,sans-serif;font-weight:900;font-size:22px;color:var(--bleu);line-height:1}
+.logo-sub{font-size:12px;letter-spacing:.12em;color:var(--texte-2);margin-top:4px;text-transform:uppercase;line-height:1}
+.retour{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--bleu);border-radius:4px;color:var(--bleu);font-family:Lato,sans-serif;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+
+/* Contenu */
+main{padding:44px 0 56px}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bleu-texte)}
+h1{margin-top:10px;font-size:38px;line-height:1.1;font-weight:900}
+.maj{margin:12px 0 0;color:var(--texte-2);font-size:15px}
+.chapo{margin:20px 0 0;font-size:18px}
+.bloc{margin-top:32px;padding-top:28px;border-top:1px solid #E6E8F0}
+h2{font-size:24px;line-height:1.2;font-weight:900}
+h3{margin-top:18px;font-size:18px;font-weight:700}
+p,ul{margin:12px 0 0}
+ul{padding-left:20px}
+li+li{margin-top:6px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:8px 20px}
+dt{font-weight:700;color:var(--noir)}
+dd{margin:0}
+.encadre{margin-top:16px;padding:18px 20px;background:var(--gris);border-left:4px solid var(--bleu);border-radius:4px}
+.a-completer{background:#FFF3C4;padding:0 4px;border-radius:3px}
+table{width:100%;margin-top:16px;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #E6E8F0}
+th{font-family:Lato,sans-serif;color:var(--bleu);background:var(--gris)}
+
+/* Pied de page */
+footer{background:var(--noir)}
+footer .wrap{max-width:1200px;padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 20px;font-size:14px;color:#BBBBBB}
+footer strong{font-family:Lato,sans-serif;font-weight:900;font-size:18px;color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:#BBBBBB;text-decoration:none}
+footer a[aria-current]{color:#fff;font-weight:700}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .head{min-height:60px}
+  .logo-b{width:38px;height:38px;font-size:21px}
+  .logo-name{font-size:18px}
+  .logo-sub{display:none}
+  .retour{padding:0 12px;font-size:14px}
+  main{padding:28px 0 40px}
+  h1{font-size:28px}
+  h2{font-size:21px}
+  .bloc{margin-top:24px;padding-top:22px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:10px}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{padding:10px 0;border-bottom:1px solid #E6E8F0}
+  td{border:0;padding:2px 0}
+  td:first-child{font-weight:700;color:var(--noir)}
+}
+a[href^="tel"]{white-space:nowrap}
