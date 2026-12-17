@@ -359,10 +359,11 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 .carte{border-radius:10px;overflow:hidden;background:#E3E6EC;min-height:420px;box-shadow:0 4px 18px rgba(15,25,156,.06)}
 .carte iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
 .carte-off{position:relative;height:100%;min-height:420px;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
-/* Aperçu de plan en fond (image locale, aucun appel à Google). Si images/plan.jpg existe, elle passe devant le dessin. */
-.carte-off::before{content:"";position:absolute;inset:-8px;background:url("images/plan.jpg") center/cover no-repeat,url("images/plan-fond.svg") center/cover no-repeat;filter:blur(1.5px)}
+/* Aperçu de plan en fond : images/plan.jpg (export OpenStreetMap, aucun appel à Google). Le dessin plan-fond.svg sert de secours. */
+.carte-off::before{content:"";position:absolute;inset:0;background:url("images/plan.jpg") center/cover no-repeat,url("images/plan-fond.svg") center/cover no-repeat}
 .carte-off-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:340px;padding:22px 24px;background:rgba(255,255,255,.92);border-radius:10px;box-shadow:0 6px 24px rgba(15,25,156,.15);text-align:center;color:var(--bleu)}
 .carte-off p{margin:0;font-size:14px;color:var(--texte-2)}
+.carte-credit{position:absolute;right:0;bottom:0;padding:2px 8px;background:rgba(255,255,255,.8);font-size:11px;color:var(--texte-2)}
 .carte-off p a{color:var(--bleu-texte);text-decoration:underline}
 .carte-btn{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--bleu);color:#fff;font-family:Lato,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
 .infos-plus{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -626,7 +627,7 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
             <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             <button type="button" class="carte-btn">Afficher le plan</button>
             <p>Le plan est fourni par Google Maps, qui peut déposer des cookies. <a href="cookies.html">En savoir plus</a></p>
-          </div></div>
+          </div><span class="carte-credit">© les contributeurs d'OpenStreetMap</span></div>
         </div>
       </div>
 
