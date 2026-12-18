@@ -247,9 +247,13 @@ section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
   .info h3{font-size:14px;margin:0}
 
   /* Barre d'actions fixe */
-  /* Barre « collante » (sticky) placée en fin de page, et non « fixed » :
-     Firefox Android laissait un vide sous une barre fixed quand sa barre d'adresse est en haut */
-  .barre{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:60px;align-content:start;position:sticky;bottom:0;z-index:20;height:calc(60px + env(safe-area-inset-bottom,0px));max-height:calc(60px + env(safe-area-inset-bottom,0px));overflow:hidden;box-sizing:border-box;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateZ(0)}
+  /* Mobile : la page défile dans .page et la barre est posée sous elle.
+     Le navigateur ne masque plus sa barre d'adresse au défilement : la barre du bas ne bouge plus
+     et garde la même taille (corrige les sauts sous Firefox Android). */
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  .page{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:60px;align-content:start;position:relative;flex:none;z-index:20;height:calc(60px + env(safe-area-inset-bottom,0px));max-height:calc(60px + env(safe-area-inset-bottom,0px));overflow:hidden;box-sizing:border-box;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateZ(0)}
   .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
   .barre a{transition:background .2s,color .2s}
   .barre a.actif{background:var(--bleu);color:#fff}
@@ -398,6 +402,8 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
 </style>
 </head>
 <body>
+<!-- Contenu défilant : sur mobile, seule cette zone défile, la barre du bas reste immobile -->
+<div class="page">
 
 <!-- Bandeau à retirer une fois le site validé par le garage -->
 <div class="concept">Maquette de refonte — proposition graphique, non officielle</div>
@@ -677,6 +683,8 @@ details.service{background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(15,
     </nav>
   </div>
 </footer>
+
+</div><!-- /.page -->
 
 <!-- Barre d'actions rapides (mobile uniquement) -->
 <nav class="barre" aria-label="Actions rapides">
