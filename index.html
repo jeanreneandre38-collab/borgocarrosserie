@@ -248,8 +248,9 @@ section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
   .info h3{font-size:14px;margin:0}
 
   /* Barre d'actions fixe */
-  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
-  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
+  /* Hauteur figée : la barre ne doit pas s'étirer pendant le « tirer pour rafraîchir » */
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:60px;align-content:start;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;height:calc(60px + env(safe-area-inset-bottom,0px));max-height:calc(60px + env(safe-area-inset-bottom,0px));overflow:hidden;box-sizing:border-box;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateZ(0)}
+  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
   .barre a{transition:background .2s,color .2s}
   .barre a.actif{background:var(--bleu);color:#fff}
   footer .wrap{padding-bottom:24px}
