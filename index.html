@@ -251,7 +251,7 @@ section,#devis,#infos,#adresse,#carte,details.service{scroll-margin-top:84px}
      Le navigateur ne masque plus sa barre d'adresse au défilement : la barre du bas ne bouge plus
      et garde la même taille (corrige les sauts sous Firefox Android). */
   html,body{height:100%}
-  body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100%;height:var(--hauteur-ecran,100%);overflow:hidden}
   .page{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .barre{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:60px;align-content:start;position:relative;flex:none;z-index:20;height:calc(60px + env(safe-area-inset-bottom,0px));max-height:calc(60px + env(safe-area-inset-bottom,0px));overflow:hidden;box-sizing:border-box;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateZ(0)}
   .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:12px;font-weight:700;color:var(--bleu)}
@@ -809,6 +809,16 @@ if (form.getAttribute('action') === '#') {
     alert('Formulaire de démonstration : appelez le 04 95 33 48 28.');
   });
 }
+</script>
+<script>
+// Mobile : hauteur réelle de l'écran visible (Firefox Android calcule mal 100vh / 100dvh et laisse un vide sous la barre)
+(function () {
+  function ajuste() { document.documentElement.style.setProperty('--hauteur-ecran', window.innerHeight + 'px'); }
+  ajuste();
+  window.addEventListener('resize', ajuste);
+  window.addEventListener('orientationchange', function () { setTimeout(ajuste, 300); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', ajuste);
+})();
 </script>
 </body>
 </html>
